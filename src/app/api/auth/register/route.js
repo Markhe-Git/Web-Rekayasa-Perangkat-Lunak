@@ -5,19 +5,19 @@ export async function POST(request) {
     const body = await request.json();
     const { Nim, Nama, Email, Password } = body;
 
-    if (!Nim || !Nama || !Email || !Password) {
+    const trimmedNim = typeof Nim === 'string' ? Nim.trim() : '';
+    const trimmedNama = typeof Nama === 'string' ? Nama.trim() : '';
+    const trimmedEmail = typeof Email === 'string' ? Email.trim().toLowerCase() : '';
+
+    if (!trimmedNim || !trimmedNama || !trimmedEmail || typeof Password !== 'string' || !Password.trim()) {
       return Response.json(
         { Error: 'NIM, Nama, Email, dan Password wajib diisi.' },
         { status: 400 }
       );
     }
 
-    const trimmedNim = String(Nim).trim();
-    const trimmedNama = String(Nama).trim();
-    const trimmedEmail = String(Email).trim().toLowerCase();
-
     // Validasi format email
-    if (!trimmedEmail.includes('@')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       return Response.json(
         { Error: 'Format email tidak valid.' },
         { status: 400 }

@@ -9,17 +9,26 @@ function AddUserModal({ onClose, onSaved }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedNim = form.Nim.trim();
+    const trimmedNama = form.Nama.trim();
+    const trimmedEmail = form.Email.trim();
+    if (!trimmedNim || !trimmedNama || !trimmedEmail || !form.Password.trim()) {
+      setError('NIM, Nama, Email, dan Password tidak boleh kosong.');
+      return;
+    }
     setLoading(true);
     setError('');
     try {
       const res = await fetch('/api/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, Nim: trimmedNim, Nama: trimmedNama, Email: trimmedEmail }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.Error ?? 'Terjadi kesalahan saat menambahkan pengguna.'); return; }
       onSaved();
+    } catch {
+      setError('Gagal terhubung ke server. Silakan coba lagi.');
     } finally { setLoading(false); }
   };
 
@@ -180,10 +189,15 @@ export default function Users() {
 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/users?search=${encodeURIComponent(search)}`);
-    const data = await res.json();
-    setUsers(data);
-    setLoading(false);
+    try {
+      const res = await fetch(`/api/users?search=${encodeURIComponent(search.trim())}`);
+      const data = await res.json();
+      setUsers(res.ok && Array.isArray(data) ? data : []);
+    } catch {
+      setUsers([]);
+    } finally {
+      setLoading(false);
+    }
   }, [search]);
 
   useEffect(() => { fetchUsers(); }, [fetchUsers]);

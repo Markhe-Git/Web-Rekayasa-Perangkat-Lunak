@@ -13,6 +13,12 @@ function BarangModal({ barang, kategoriList, onClose, onSaved }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedKode = form.KodeInventaris.trim();
+    const trimmedNama = form.NamaBarang.trim();
+    if (!form.IdKategori || !trimmedKode || !trimmedNama) {
+      setError('Kategori, kode inventaris, dan nama barang tidak boleh kosong.');
+      return;
+    }
     setLoading(true);
     setError('');
     try {
@@ -20,11 +26,13 @@ function BarangModal({ barang, kategoriList, onClose, onSaved }) {
       const res = await fetch(isEdit ? `/api/barang/${barang.IdBarang}` : '/api/barang', {
         method: isEdit ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, KodeInventaris: trimmedKode, NamaBarang: trimmedNama }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.Error ?? 'Terjadi kesalahan.'); return; }
       onSaved();
+    } catch {
+      setError('Gagal terhubung ke server. Silakan coba lagi.');
     } finally { setLoading(false); }
   };
 
@@ -101,18 +109,26 @@ export default function Barang() {
 
   const fetchBarang = useCallback(async () => {
     setLoading(true);
-    const params = new URLSearchParams();
-    if (search) params.set('search', search);
-    if (filterKategori) params.set('kategori', filterKategori);
-    if (filterStatus) params.set('status', filterStatus);
-    const res = await fetch(`/api/barang?${params}`);
-    const data = await res.json();
-    setBarang(data);
-    setLoading(false);
+    try {
+      const params = new URLSearchParams();
+      if (search.trim()) params.set('search', search.trim());
+      if (filterKategori) params.set('kategori', filterKategori);
+      if (filterStatus) params.set('status', filterStatus);
+      const res = await fetch(`/api/barang?${params}`);
+      const data = await res.json();
+      setBarang(res.ok && Array.isArray(data) ? data : []);
+    } catch {
+      setBarang([]);
+    } finally {
+      setLoading(false);
+    }
   }, [search, filterKategori, filterStatus]);
 
   useEffect(() => {
-    fetch('/api/kategori').then(r => r.json()).then(setKategori);
+    fetch('/api/kategori')
+      .then(r => (r.ok ? r.json() : []))
+      .then(data => setKategori(Array.isArray(data) ? data : []))
+      .catch(() => setKategori([]));
   }, []);
 
   useEffect(() => { fetchBarang(); }, [fetchBarang]);

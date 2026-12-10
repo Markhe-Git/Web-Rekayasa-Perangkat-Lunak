@@ -5,14 +5,14 @@ export async function POST(request) {
     const body = await request.json();
     const { identifier, password } = body;
 
-    if (!identifier || !password) {
+    const trimmedIdentifier = typeof identifier === 'string' ? identifier.trim() : '';
+
+    if (!trimmedIdentifier || typeof password !== 'string' || !password) {
       return Response.json(
         { Error: 'NIM / Email dan Password wajib diisi.' },
         { status: 400 }
       );
     }
-
-    const trimmedIdentifier = identifier.trim();
 
     const user = await prisma.users.findFirst({
       where: {

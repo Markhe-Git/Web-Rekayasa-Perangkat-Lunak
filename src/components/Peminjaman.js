@@ -3,6 +3,14 @@ import { useState, useEffect, useCallback } from 'react';
 
 const STATUS_LABEL = { Pending: 'Menunggu', Approved: 'Disetujui', Rejected: 'Ditolak', Completed: 'Selesai', Cancelled: 'Dibatalkan' };
 
+const getDueBadge = (p) => {
+  if (p.StatusPeminjaman !== 'Approved' || !p.TglRencanaKembali) return null;
+  const diffMs = new Date(p.TglRencanaKembali).getTime() - Date.now();
+  if (diffMs < 0) return { label: 'Terlambat', bg: 'var(--danger-light)', color: 'var(--danger)' };
+  if (diffMs <= 24 * 60 * 60 * 1000) return { label: 'Jatuh Tempo ≤ 24j', bg: 'var(--warning-light)', color: 'var(--warning)' };
+  return null;
+};
+
 function PeminjamanFormModal({ users, barangList, onClose, onSaved }) {
   const [form, setForm] = useState({ IdUser: '', TglPinjam: '', TglRencanaKembali: '', TujuanPinjam: '', Items: [] });
   const [loading, setLoading] = useState(false);
@@ -19,6 +27,13 @@ function PeminjamanFormModal({ users, barangList, onClose, onSaved }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedTujuan = form.TujuanPinjam.trim();
+    if (!trimmedTujuan) { setError('Tujuan peminjaman tidak boleh kosong.'); return; }
+    if (!form.TglPinjam || !form.TglRencanaKembali) { setError('Tanggal pinjam dan rencana kembali wajib diisi.'); return; }
+    if (new Date(form.TglRencanaKembali) <= new Date(form.TglPinjam)) {
+      setError('Tanggal rencana kembali harus lebih lambat dari tanggal pinjam.');
+      return;
+    }
     if (!form.Items.length) { setError('Pilih minimal 1 barang.'); return; }
     setLoading(true);
     setError('');
@@ -26,11 +41,13 @@ function PeminjamanFormModal({ users, barangList, onClose, onSaved }) {
       const res = await fetch('/api/peminjaman', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, TujuanPinjam: trimmedTujuan }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.Error ?? 'Terjadi kesalahan.'); return; }
       onSaved();
+    } catch {
+      setError('Gagal terhubung ke server. Silakan coba lagi.');
     } finally { setLoading(false); }
   };
 
@@ -267,18 +284,25 @@ export default function Peminjaman({ currentUser }) {
   const [confirmDeletePeminjaman, setConfirmDeletePeminjaman] = useState(null);
   const [confirmCancelPeminjaman, setConfirmCancelPeminjaman] = useState(null);
   const [filterStatus, setFilterStatus] = useState('');
+  const [search, setSearch] = useState('');
   const [modal, setModal] = useState(null);
   const [detail, setDetail] = useState(null);
 
   const fetchPeminjaman = useCallback(async () => {
     setLoading(true);
-    const params = new URLSearchParams();
-    if (filterStatus) params.set('status', filterStatus);
-    const res = await fetch(`/api/peminjaman?${params}`);
-    const data = await res.json();
-    setList(data);
-    setLoading(false);
-  }, [filterStatus]);
+    try {
+      const params = new URLSearchParams();
+      if (filterStatus) params.set('status', filterStatus);
+      if (search.trim()) params.set('search', search.trim());
+      const res = await fetch(`/api/peminjaman?${params}`);
+      const data = await res.json();
+      setList(res.ok && Array.isArray(data) ? data : []);
+    } catch {
+      setList([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [filterStatus, search]);
 
   useEffect(() => {
     fetch('/api/users').then(r => r.json()).then(setUsers);
@@ -402,7 +426,17 @@ export default function Peminjaman({ currentUser }) {
 
       <div className="page-body">
         <div className="toolbar">
-          <div className="toolbar-left">
+          <div className="toolbar-left" style={{ flexWrap: 'wrap', gap: 10 }}>
+            <div className="search-wrapper">
+              <span className="search-icon">🔍</span>
+              <input
+                id="search-peminjaman"
+                className="search-input"
+                placeholder="Cari peminjam, NIM, tujuan..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+            </div>
             <div className="tabs" style={{ marginBottom: 0 }}>
               {['', 'Pending', 'Approved', 'Completed', 'Rejected', 'Cancelled'].map(s => (
                 <button
@@ -415,6 +449,16 @@ export default function Peminjaman({ currentUser }) {
                 </button>
               ))}
             </div>
+            {(search || filterStatus) && (
+              <button
+                id="btn-reset-filter-peminjaman"
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => { setSearch(''); setFilterStatus(''); }}
+              >
+                Reset Filter
+              </button>
+            )}
           </div>
           <div className="toolbar-right">
             <button id="btn-ajukan-peminjaman" className="btn btn-primary" onClick={() => setModal(true)}>
@@ -441,6 +485,7 @@ export default function Peminjaman({ currentUser }) {
                 <tbody>
                   {list.map((p, i) => {
                     const isMyOwnLoan = currentUser && p.IdUser === currentUser.IdUser;
+                    const dueBadge = getDueBadge(p);
                     return (
                       <tr key={p.IdPeminjaman}>
                         <td style={{ color: 'var(--text-muted)', fontSize: 13 }}>{i + 1}</td>
@@ -454,7 +499,14 @@ export default function Peminjaman({ currentUser }) {
                           {p.TujuanPinjam}
                         </td>
                         <td style={{ fontSize: 13 }}>{new Date(p.TglPinjam).toLocaleDateString('id-ID')}</td>
-                        <td style={{ fontSize: 13 }}>{new Date(p.TglRencanaKembali).toLocaleDateString('id-ID')}</td>
+                        <td style={{ fontSize: 13 }}>
+                          <div>{new Date(p.TglRencanaKembali).toLocaleDateString('id-ID')}</div>
+                          {dueBadge && (
+                            <span style={{ display: 'inline-block', marginTop: 2, fontSize: 11, fontWeight: 600, padding: '2px 6px', borderRadius: 4, background: dueBadge.bg, color: dueBadge.color }}>
+                              {dueBadge.label}
+                            </span>
+                          )}
+                        </td>
                         <td>
                           <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                             {p.DetailPeminjaman?.length ?? 0} unit
