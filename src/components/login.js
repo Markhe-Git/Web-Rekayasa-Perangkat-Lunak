@@ -10,7 +10,8 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
 
     const handleSubmit = async (e) => {
         if (e) e.preventDefault();
-        if (!identifier || !password) {
+        const trimmedIdentifier = identifier.trim();
+        if (!trimmedIdentifier || !password) {
             setError('Mohon masukkan NIM/Email dan Password.');
             return;
         }
@@ -22,7 +23,7 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
             const res = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ identifier, password }),
+                body: JSON.stringify({ identifier: trimmedIdentifier, password }),
             });
 
             const data = await res.json();

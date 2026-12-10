@@ -11,18 +11,26 @@ export default function BarangMember({ currentUser }) {
 
   const fetchBarang = useCallback(async () => {
     setLoading(true);
-    const params = new URLSearchParams();
-    if (search) params.set('search', search);
-    if (filterKategori) params.set('kategori', filterKategori);
-    if (filterStatus) params.set('status', filterStatus);
-    const res = await fetch(`/api/barang?${params}`);
-    const data = await res.json();
-    setBarang(data);
-    setLoading(false);
+    try {
+      const params = new URLSearchParams();
+      if (search.trim()) params.set('search', search.trim());
+      if (filterKategori) params.set('kategori', filterKategori);
+      if (filterStatus) params.set('status', filterStatus);
+      const res = await fetch(`/api/barang?${params}`);
+      const data = await res.json();
+      setBarang(res.ok && Array.isArray(data) ? data : []);
+    } catch {
+      setBarang([]);
+    } finally {
+      setLoading(false);
+    }
   }, [search, filterKategori, filterStatus]);
 
   useEffect(() => {
-    fetch('/api/kategori').then(r => r.json()).then(setKategori);
+    fetch('/api/kategori')
+      .then(r => (r.ok ? r.json() : []))
+      .then(data => setKategori(Array.isArray(data) ? data : []))
+      .catch(() => setKategori([]));
   }, []);
 
   useEffect(() => {
