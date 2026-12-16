@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import ConfirmModal from '@/components/ConfirmModal';
+import AppIcon from '@/components/AppIcon';
 
 function KategoriModal({ kategori, onClose, onSaved }) {
   const [nama, setNama] = useState(kategori?.NamaKategori ?? '');
@@ -29,11 +30,11 @@ function KategoriModal({ kategori, onClose, onSaved }) {
       <div className="modal" style={{ maxWidth: 440 }} onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">{kategori?.IdKategori ? 'Edit Kategori' : 'Tambah Kategori'}</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {error && <div className="alert alert-error">⚠ {error}</div>}
+            {error && <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>}
             <div className="form-group">
               <label className="form-label">Nama Kategori</label>
               <input
@@ -107,7 +108,7 @@ export default function Kategori() {
         message={`Apakah Anda yakin ingin menghapus kategori "${confirmDelete?.NamaKategori}"?`}
         confirmText="Ya, Hapus"
         confirmVariant="danger"
-        icon="🗑️"
+        icon="trash"
         loading={deleting === confirmDelete?.IdKategori}
       />
 
@@ -132,7 +133,7 @@ export default function Kategori() {
               <div className="loading"><div className="spinner"></div> Memuat...</div>
             ) : kategori.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-state-icon">🏷️</div>
+                <div className="empty-state-icon"><AppIcon name="kategori" size={40} /></div>
                 <div className="empty-state-text">Belum ada kategori</div>
                 <button className="btn btn-primary" onClick={() => setModal('create')}>Tambah Kategori</button>
               </div>

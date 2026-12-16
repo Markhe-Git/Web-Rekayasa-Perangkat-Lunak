@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import ConfirmModal from '@/components/ConfirmModal';
+import AppIcon from '@/components/AppIcon';
 
 function AddUserModal({ onClose, onSaved }) {
   const [form, setForm] = useState({ Nim: '', Nama: '', Email: '', Password: '', Role: 'Anggota' });
@@ -39,11 +40,11 @@ function AddUserModal({ onClose, onSaved }) {
       <div className="modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">Tambah Pengguna Baru</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {error && <div className="alert alert-error">⚠ {error}</div>}
+            {error && <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>}
             <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">NIM / ID</label>
@@ -124,11 +125,11 @@ function EditRoleModal({ user, onClose, onSaved }) {
       <div className="modal" style={{ maxWidth: 440 }} onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">Ubah Role Pengguna</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {error && <div className="alert alert-error">⚠ {error}</div>}
+            {error && <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>}
 
             <div style={{
               background: 'var(--bg-primary)',
@@ -159,8 +160,9 @@ function EditRoleModal({ user, onClose, onSaved }) {
                 <option value="Anggota">Anggota</option>
                 <option value="Admin">Admin</option>
               </select>
-              <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8, lineHeight: 1.5 }}>
-                💡 Admin hanya berwenang mengubah Role/hak akses. Data akun lainnya (NIM, Nama, Email, Password) dikelola secara mandiri oleh pengguna.
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8, lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                <AppIcon name="info" size={14} style={{ marginTop: 2 }} />
+                <span>Admin hanya berwenang mengubah Role/hak akses. Data akun lainnya (NIM, Nama, Email, Password) dikelola secara mandiri oleh pengguna.</span>
               </p>
             </div>
           </div>
@@ -248,7 +250,7 @@ export default function Users() {
         ) : null}
         confirmText="Ya, Hapus"
         confirmVariant="danger"
-        icon="🗑️"
+        icon="trash"
         loading={deleting === confirmDelete?.IdUser}
       />
 
@@ -261,7 +263,7 @@ export default function Users() {
         <div className="toolbar">
           <div className="toolbar-left">
             <div className="search-wrapper">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon"><AppIcon name="search" size={16} /></span>
               <input
                 id="search-users"
                 className="search-input"
@@ -284,7 +286,7 @@ export default function Users() {
               <div className="loading"><div className="spinner"></div> Memuat...</div>
             ) : users.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-state-icon">👥</div>
+                <div className="empty-state-icon"><AppIcon name="users" size={40} /></div>
                 <div className="empty-state-text">Tidak ada pengguna ditemukan</div>
                 <div className="empty-state-sub">Coba ubah kata kunci pencarian</div>
               </div>
@@ -308,7 +310,7 @@ export default function Users() {
                           style={{ cursor: 'pointer', border: 'none', font: 'inherit' }}
                           title="Klik untuk mengubah role pengguna"
                         >
-                          {u.Role} ✏️
+                          {u.Role} <AppIcon name="edit" size={12} />
                         </button>
                       </td>
                       <td style={{ fontSize: 13 }}>{new Date(u.CreatedAt).toLocaleDateString('id-ID')}</td>

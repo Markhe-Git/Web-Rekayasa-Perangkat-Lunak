@@ -1,13 +1,14 @@
 'use client';
 import { useState } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 const allNavItems = [
-  { id: 'dashboard', icon: '⊞', label: 'Dashboard', section: 'Utama', roles: ['Admin', 'Anggota'] },
-  { id: 'peminjaman', icon: '📋', label: 'Peminjaman', section: 'Transaksi', roles: ['Admin', 'Anggota'] },
-  { id: 'barang', icon: '📦', label: 'Inventaris Barang', section: 'Manajemen', roles: ['Admin', 'Anggota'] },
-  { id: 'kategori', icon: '🏷️', label: 'Kategori Barang', section: 'Manajemen', roles: ['Admin'] },
-  { id: 'users', icon: '👥', label: 'Pengguna', section: 'Manajemen', roles: ['Admin'] },
-  { id: 'profil', icon: '👤', label: 'Profil Saya', section: 'Akun', roles: ['Admin', 'Anggota'] },
+  { id: 'dashboard', icon: 'dashboard', label: 'Dashboard', section: 'Utama', roles: ['Admin', 'Anggota'] },
+  { id: 'peminjaman', icon: 'peminjaman', label: 'Peminjaman', section: 'Transaksi', roles: ['Admin', 'Anggota'] },
+  { id: 'barang', icon: 'barang', label: 'Inventaris Barang', section: 'Manajemen', roles: ['Admin', 'Anggota'] },
+  { id: 'kategori', icon: 'kategori', label: 'Kategori Barang', section: 'Manajemen', roles: ['Admin'] },
+  { id: 'users', icon: 'users', label: 'Pengguna', section: 'Manajemen', roles: ['Admin'] },
+  { id: 'profil', icon: 'user', label: 'Profil Saya', section: 'Akun', roles: ['Admin', 'Anggota'] },
 ];
 
 export default function Sidebar({ activePage, onNavigate, currentUser, onLogout }) {
@@ -35,11 +36,11 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
           onClick={() => setIsMobileOpen((prev) => !prev)}
           aria-label={isMobileOpen ? 'Tutup navigasi' : 'Buka navigasi'}
         >
-          {isMobileOpen ? '✕' : '☰'}
+          {isMobileOpen ? <AppIcon name="close" size={18} /> : <AppIcon name="menu" size={20} />}
         </button>
 
         <div className="mobile-brand" onClick={() => handleNavClick('dashboard')} style={{ cursor: 'pointer' }}>
-          <span className="mobile-brand-icon">📌</span>
+          <span className="mobile-brand-icon"><AppIcon name="brand" size={20} /></span>
           <span className="mobile-brand-title">Pintika</span>
           <span className="mobile-brand-badge">{role === 'Admin' ? 'Admin' : 'Anggota'}</span>
         </div>
@@ -64,7 +65,7 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
 
       <aside className={`sidebar${isMobileOpen ? ' mobile-open' : ''}`}>
         <div className="sidebar-logo">
-          <div className="sidebar-logo-icon">📌</div>
+          <div className="sidebar-logo-icon"><AppIcon name="brand" size={22} /></div>
           <div className="sidebar-logo-text">
             <h1 className="sidebar-logo-title">Pintika</h1>
             <p className="sidebar-logo-subtitle">HIMTIKA</p>
@@ -75,7 +76,7 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
             onClick={() => setIsMobileOpen(false)}
             aria-label="Tutup navigasi"
           >
-            ✕
+            <AppIcon name="close" size={16} />
           </button>
         </div>
 
@@ -90,7 +91,7 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
                   className={`nav-item${activePage === item.id ? ' active' : ''}`}
                   onClick={() => handleNavClick(item.id)}
                 >
-                  <span className="nav-item-icon">{item.icon}</span>
+                  <span className="nav-item-icon"><AppIcon name={item.icon} size={18} /></span>
                   {item.label}
                 </button>
               ))}
@@ -125,7 +126,7 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
                 }}
                 title="Keluar dari akun"
               >
-                🚪 Keluar
+                <AppIcon name="logout" size={16} /> Keluar
               </button>
             )}
           </div>
@@ -143,11 +144,11 @@ export default function Sidebar({ activePage, onNavigate, currentUser, onLogout 
                 onClick={() => setShowLogoutModal(false)}
                 title="Tutup dialog"
               >
-                ✕
+                <AppIcon name="close" size={16} />
               </button>
             </div>
             <div className="modal-body" style={{ textAlign: 'center', padding: '24px 20px' }}>
-              <div style={{ fontSize: 44, marginBottom: 12 }}>🚪</div>
+              <div style={{ fontSize: 44, marginBottom: 12, display: 'flex', justifyContent: 'center' }}><AppIcon name="logout" size={44} /></div>
               <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 8 }}>
                 Keluar dari Akun?
               </h3>

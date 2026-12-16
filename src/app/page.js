@@ -11,6 +11,7 @@ import PeminjamanMember from '@/components/PeminjamanMember';
 import Login from '@/components/login';
 import Register from '@/components/register';
 import Profil from '@/components/profil';
+import AppIcon from '@/components/AppIcon';
 
 export default function Home() {
   const [activePage, setActivePage] = useState('dashboard');
@@ -128,7 +129,7 @@ export default function Home() {
           return (
             <div className="page-content">
               <div className="alert alert-error" style={{ margin: 24 }}>
-                ⛔ Akses Ditolak: Anggota tidak memiliki izin untuk mengelola Kategori Barang.
+                <AppIcon name="block" size={16} /> Akses Ditolak: Anggota tidak memiliki izin untuk mengelola Kategori Barang.
               </div>
             </div>
           );
@@ -139,7 +140,7 @@ export default function Home() {
           return (
             <div className="page-content">
               <div className="alert alert-error" style={{ margin: 24 }}>
-                ⛔ Akses Ditolak: Anggota tidak memiliki izin untuk mengelola Pengguna.
+                <AppIcon name="block" size={16} /> Akses Ditolak: Anggota tidak memiliki izin untuk mengelola Pengguna.
               </div>
             </div>
           );

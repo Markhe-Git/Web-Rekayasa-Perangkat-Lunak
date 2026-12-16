@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import ConfirmModal from '@/components/ConfirmModal';
+import AppIcon from '@/components/AppIcon';
 
 const STATUS_LABEL = {
   Pending: 'Menunggu',
@@ -71,11 +72,11 @@ function PeminjamanFormModal({ barangList, onClose, onSaved, currentUser }) {
       <div className="modal modal-lg" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">Ajukan Peminjaman Barang</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {error && <div className="alert alert-error">⚠ {error}</div>}
+            {error && <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>}
             <div className="form-group">
               <label className="form-label">Nama Peminjam</label>
               <input
@@ -177,7 +178,7 @@ function DetailModalMember({ peminjaman, onClose }) {
       <div className="modal modal-lg" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">Detail Peminjaman #{p.IdPeminjaman}</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -222,7 +223,7 @@ function DetailModalMember({ peminjaman, onClose }) {
                   <div style={{ fontWeight: 500, fontSize: 14 }}>{d.Barang?.NamaBarang}</div>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{d.Barang?.KodeInventaris}</div>
                   {d.CatatanKondisiKembali && (
-                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>📝 {d.CatatanKondisiKembali}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}><AppIcon name="note" size={13} /> {d.CatatanKondisiKembali}</div>
                   )}
                 </div>
               ))}
@@ -334,7 +335,7 @@ export default function PeminjamanMember({ currentUser }) {
         ) : null}
         confirmText="Ya, Batalkan"
         confirmVariant="danger"
-        icon="⚠️"
+        icon="warning"
         loading={cancelling === confirmCancel?.IdPeminjaman}
       />
 
@@ -347,7 +348,7 @@ export default function PeminjamanMember({ currentUser }) {
         <div className="toolbar">
           <div className="toolbar-left" style={{ flexWrap: 'wrap', gap: 10 }}>
             <div className="search-wrapper">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon"><AppIcon name="search" size={16} /></span>
               <input
                 id="search-peminjaman-member"
                 className="search-input"
@@ -392,7 +393,7 @@ export default function PeminjamanMember({ currentUser }) {
               <div className="loading"><div className="spinner"></div> Memuat...</div>
             ) : list.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-state-icon">📋</div>
+                <div className="empty-state-icon"><AppIcon name="peminjaman" size={40} /></div>
                 <div className="empty-state-text">Tidak ada data peminjaman</div>
                 <div className="empty-state-sub">Belum ada pengajuan dengan filter ini</div>
               </div>

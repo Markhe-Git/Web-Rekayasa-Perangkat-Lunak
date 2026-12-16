@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
     const [nim, setNim] = useState('');
@@ -79,7 +80,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
             <div className="login-card" style={{ maxWidth: 520 }}>
                 {/* Brand Header */}
                 <div className="login-header">
-                    <div className="login-brand-icon">📝</div>
+                    <div className="login-brand-icon"><AppIcon name="note" size={32} /></div>
                     <h1 className="login-brand-title">Daftar Akun Baru</h1>
                     <p className="login-brand-subtitle">
                         Bergabung dengan Pintika HIMTIKA sebagai <strong>Anggota</strong>
@@ -89,24 +90,24 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                 {/* Role Default Badge */}
                 <div className="login-roles-badge-container">
                     <span className="role-pill pill-member">
-                        👤 Role: Anggota (Default)
+                        <AppIcon name="user" size={14} /> Role: Anggota (Default)
                     </span>
                     <span className="role-pill" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                        ✓ Akses: Dashboard, Peminjaman & Inventaris
+                        <AppIcon name="check" size={14} /> Akses: Dashboard, Peminjaman & Inventaris
                     </span>
                 </div>
 
                 {/* Error Alert */}
                 {error && (
                     <div className="alert alert-error" role="alert">
-                        <span>⚠️ {error}</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><AppIcon name="warning" size={16} /> {error}</span>
                     </div>
                 )}
 
                 {/* Success Alert */}
                 {success && (
                     <div className="alert alert-success" role="alert">
-                        <span>🎉 {success}</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><AppIcon name="celebrate" size={16} /> {success}</span>
                     </div>
                 )}
 
@@ -119,7 +120,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                             NIM <span style={{ color: 'var(--danger)' }}>*</span>
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">🎓</span>
+                            <span className="input-icon"><AppIcon name="graduation" size={16} /></span>
                             <input
                                 id="register-nim"
                                 type="text"
@@ -141,7 +142,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                             Nama Lengkap <span style={{ color: 'var(--danger)' }}>*</span>
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">👤</span>
+                            <span className="input-icon"><AppIcon name="user" size={16} /></span>
                             <input
                                 id="register-nama"
                                 type="text"
@@ -161,7 +162,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                             Email <span style={{ color: 'var(--danger)' }}>*</span>
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">✉️</span>
+                            <span className="input-icon"><AppIcon name="email" size={16} /></span>
                             <input
                                 id="register-email"
                                 type="email"
@@ -181,7 +182,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                             Password <span style={{ color: 'var(--danger)' }}>*</span>
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">🔒</span>
+                            <span className="input-icon"><AppIcon name="lock" size={16} /></span>
                             <input
                                 id="register-password"
                                 type={showPassword ? 'text' : 'password'}
@@ -199,7 +200,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                                 tabIndex="-1"
                                 title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                             >
-                                {showPassword ? '👁️' : '🙈'}
+                                <AppIcon name={showPassword ? 'eye' : 'eyeOff'} size={16} />
                             </button>
                         </div>
                     </div>
@@ -220,7 +221,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
                                     <span>Mendaftarkan...</span>
                                 </>
                             ) : (
-                                '✓ Daftar Akun'
+                                <><AppIcon name="check" size={15} /> Daftar Akun</>
                             )}
                         </button>
                     </div>
@@ -240,7 +241,7 @@ export default function Register({ onSwitchToLogin, onRegisterSuccess }) {
 
                 {/* Roles & Permissions Explanation */}
                 <div className="login-info-box">
-                    <div className="info-box-title">📋 Ketentuan Hak Akses:</div>
+                    <div className="info-box-title"><AppIcon name="peminjaman" size={15} /> Ketentuan Hak Akses:</div>
                     <ul className="info-box-list">
                         <li>
                             <strong>Admin:</strong> Memiliki akses penuh ke Dashboard, Inventaris (tambah/edit/hapus), Persetujuan Peminjaman, Kategori, & Manajemen Pengguna.

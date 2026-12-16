@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 export default function Login({ onLoginSuccess, onSwitchToRegister }) {
     const [identifier, setIdentifier] = useState('');
@@ -54,21 +55,21 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
             <div className="login-card">
                 {/* Brand Header */}
                 <div className="login-header">
-                    <div className="login-brand-icon">📌</div>
+                    <div className="login-brand-icon"><AppIcon name="brand" size={32} /></div>
                     <h1 className="login-brand-title">Pintika</h1>
                     <p className="login-brand-subtitle">Sistem Peminjaman & Inventaris HIMTIKA</p>
                 </div>
 
                 {/* Access Role Notice */}
                 <div className="login-roles-badge-container">
-                    <span className="role-pill pill-admin">🛡️ Admin: Akses Penuh</span>
-                    <span className="role-pill pill-member">👤 Anggota: Akses Terbatas</span>
+                    <span className="role-pill pill-admin"><AppIcon name="shield" size={14} /> Admin: Akses Penuh</span>
+                    <span className="role-pill pill-member"><AppIcon name="user" size={14} /> Anggota: Akses Terbatas</span>
                 </div>
 
                 {/* Form Error Alert */}
                 {error && (
                     <div className="alert alert-error login-alert" role="alert">
-                        <span className="alert-icon">⚠️</span>
+                        <span className="alert-icon"><AppIcon name="warning" size={16} /></span>
                         <span>{error}</span>
                     </div>
                 )}
@@ -80,7 +81,7 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
                             NIM atau Email
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">👤</span>
+                            <span className="input-icon"><AppIcon name="user" size={16} /></span>
                             <input
                                 id="login-identifier"
                                 type="text"
@@ -100,7 +101,7 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
                             Password
                         </label>
                         <div className="input-with-icon">
-                            <span className="input-icon">🔒</span>
+                            <span className="input-icon"><AppIcon name="lock" size={16} /></span>
                             <input
                                 id="login-password"
                                 type={showPassword ? 'text' : 'password'}
@@ -119,7 +120,7 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
                                 tabIndex="-1"
                                 title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                             >
-                                {showPassword ? '👁️' : '🙈'}
+                                <AppIcon name={showPassword ? 'eye' : 'eyeOff'} size={16} />
                             </button>
                         </div>
                     </div>
@@ -164,7 +165,7 @@ export default function Login({ onLoginSuccess, onSwitchToRegister }) {
 
                 {/* Roles & Permissions Explanation */}
                 <div className="login-info-box">
-                    <div className="info-box-title">📋 Ketentuan Hak Akses:</div>
+                    <div className="info-box-title"><AppIcon name="peminjaman" size={15} /> Ketentuan Hak Akses:</div>
                     <ul className="info-box-list">
                         <li>
                             <strong>Admin:</strong> Memiliki akses penuh ke Dashboard, Inventaris (tambah/edit/hapus), Persetujuan Peminjaman, Kategori, & Manajemen Pengguna.

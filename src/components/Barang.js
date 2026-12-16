@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 function BarangModal({ barang, kategoriList, onClose, onSaved }) {
   const [form, setForm] = useState({
@@ -41,11 +42,11 @@ function BarangModal({ barang, kategoriList, onClose, onSaved }) {
       <div className="modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title">{barang?.IdBarang ? 'Edit Barang' : 'Tambah Barang'}</div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose}><AppIcon name="close" size={16} /></button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {error && <div className="alert alert-error">⚠ {error}</div>}
+            {error && <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>}
             <div className="form-group">
               <label className="form-label">Kategori</label>
               <select id="input-kategori-barang" className="form-control" value={form.IdKategori} onChange={set('IdKategori')} required>
@@ -178,7 +179,7 @@ export default function Barang() {
         ) : null}
         confirmText="Ya, Hapus Barang"
         confirmVariant="danger"
-        icon="📦"
+        icon="barang"
         loading={deleting !== null}
       />
 
@@ -191,7 +192,7 @@ export default function Barang() {
         <div className="toolbar">
           <div className="toolbar-left">
             <div className="search-wrapper">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon"><AppIcon name="search" size={16} /></span>
               <input
                 id="search-barang"
                 className="search-input"
@@ -236,7 +237,7 @@ export default function Barang() {
               <div className="loading"><div className="spinner"></div> Memuat...</div>
             ) : barang.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-state-icon">📦</div>
+                <div className="empty-state-icon"><AppIcon name="barang" size={40} /></div>
                 <div className="empty-state-text">Tidak ada barang ditemukan</div>
                 <div className="empty-state-sub">Coba ubah filter pencarian</div>
               </div>
@@ -272,8 +273,8 @@ export default function Barang() {
                         <td>
                           {b.Status === 'Dipinjam' && activePeminjaman ? (
                             <div>
-                              <div style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-primary)' }}>
-                                👤 {activePeminjaman.User?.Nama}
+                              <div style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <AppIcon name="user" size={14} /> {activePeminjaman.User?.Nama}
                               </div>
                               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                                 Hingga {new Date(activePeminjaman.TglRencanaKembali).toLocaleDateString('id-ID')}

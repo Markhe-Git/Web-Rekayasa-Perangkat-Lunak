@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 const statusLabels = {
   Pending: 'Menunggu', Approved: 'Disetujui', Rejected: 'Ditolak',
@@ -57,7 +58,7 @@ export default function Dashboard({ currentUser }) {
           <div className="page-title">Dashboard</div>
         </div>
         <div className="page-body">
-          <div className="alert alert-error">⚠ {error}</div>
+          <div className="alert alert-error"><AppIcon name="warning" size={16} /> {error}</div>
         </div>
       </div>
     );
@@ -87,8 +88,9 @@ export default function Dashboard({ currentUser }) {
             gap: 12
           }}>
             <div>
-              <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>
-                Selamat datang, {currentUser.Nama}! 👋
+              <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span>Selamat datang, {currentUser.Nama}!</span>
+                <AppIcon name="wave" size={18} />
               </div>
               <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>
                 {currentUser.Role === 'Admin'
@@ -97,15 +99,15 @@ export default function Dashboard({ currentUser }) {
               </div>
             </div>
             <span className={`role-pill ${currentUser.Role === 'Admin' ? 'pill-admin' : 'pill-member'}`}>
-              {currentUser.Role === 'Admin' ? '🛡️ Administrator' : '👤 Anggota'}
+              {currentUser.Role === 'Admin' ? <><AppIcon name="shield" size={14} /> Administrator</> : <><AppIcon name="user" size={14} /> Anggota</>}
             </span>
           </div>
         )}
         <div className="stat-grid">
-          <StatCard label="Barang Tersedia" value={Stats.BarangTersedia} icon="📦" variant="accent" />
-          <StatCard label="Menunggu Persetujuan" value={Stats.PeminjamanPending} icon="⏳" variant="warning" />
-          <StatCard label="Sedang Dipinjam" value={Stats.BarangDipinjam} icon="🔄" variant="success" />
-          <StatCard label="Total Pengguna" value={Stats.TotalUsers} icon="👥" variant="danger" />
+          <StatCard label="Barang Tersedia" value={Stats.BarangTersedia} icon={<AppIcon name="barang" size={24} />} variant="accent" />
+          <StatCard label="Menunggu Persetujuan" value={Stats.PeminjamanPending} icon={<AppIcon name="pending" size={24} />} variant="warning" />
+          <StatCard label="Sedang Dipinjam" value={Stats.BarangDipinjam} icon={<AppIcon name="sync" size={24} />} variant="success" />
+          <StatCard label="Total Pengguna" value={Stats.TotalUsers} icon={<AppIcon name="users" size={24} />} variant="danger" />
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>

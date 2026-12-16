@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import AppIcon from '@/components/AppIcon';
 
 export default function BarangMember({ currentUser }) {
   const [barang, setBarang] = useState([]);
@@ -48,7 +49,7 @@ export default function BarangMember({ currentUser }) {
         <div className="toolbar">
           <div className="toolbar-left">
             <div className="search-wrapper">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon"><AppIcon name="search" size={16} /></span>
               <input
                 id="search-barang"
                 className="search-input"
@@ -84,7 +85,7 @@ export default function BarangMember({ currentUser }) {
           </div>
           <div className="toolbar-right">
             <div className="readonly-badge" title="Anggota hanya memiliki hak akses melihat inventaris">
-              🔒 Mode Hanya Lihat
+              <AppIcon name="lock" size={14} /> Mode Hanya Lihat
             </div>
           </div>
         </div>
@@ -95,7 +96,7 @@ export default function BarangMember({ currentUser }) {
               <div className="loading"><div className="spinner"></div> Memuat...</div>
             ) : barang.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-state-icon">📦</div>
+                <div className="empty-state-icon"><AppIcon name="barang" size={40} /></div>
                 <div className="empty-state-text">Tidak ada barang ditemukan</div>
                 <div className="empty-state-sub">Coba ubah filter pencarian</div>
               </div>
@@ -134,8 +135,8 @@ export default function BarangMember({ currentUser }) {
                         <td>
                           {b.Status === 'Dipinjam' && activePeminjaman ? (
                             <div>
-                              <div style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-primary)' }}>
-                                👤 {activePeminjaman.User?.Nama}
+                              <div style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <AppIcon name="user" size={14} /> {activePeminjaman.User?.Nama}
                               </div>
                               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                                 Hingga {new Date(activePeminjaman.TglRencanaKembali).toLocaleDateString('id-ID')}

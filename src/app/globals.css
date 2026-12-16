@@ -71,6 +71,13 @@ button {
   font-family: inherit;
 }
 
+.app-icon-img {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 input,
 select,
 textarea {

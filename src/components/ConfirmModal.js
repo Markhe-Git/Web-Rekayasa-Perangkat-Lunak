@@ -1,4 +1,6 @@
 'use client';
+import AppIcon from '@/components/AppIcon';
+import { ICONS } from '@/lib/icons';
 
 export default function ConfirmModal({
   isOpen,
@@ -9,7 +11,7 @@ export default function ConfirmModal({
   details = null,
   confirmText = 'Ya, Lanjutkan',
   confirmVariant = 'danger',
-  icon = '⚠️',
+  icon = 'warning',
   loading = false,
 }) {
   if (!isOpen) return null;
@@ -25,11 +27,15 @@ export default function ConfirmModal({
             disabled={loading}
             title="Tutup dialog"
           >
-            ✕
+            <AppIcon name="close" size={16} />
           </button>
         </div>
         <div className="modal-body" style={{ textAlign: 'center', padding: '24px 20px' }}>
-          {icon && <div style={{ fontSize: 44, marginBottom: 12 }}>{icon}</div>}
+          {icon && (
+            <div style={{ fontSize: 44, marginBottom: 12, display: 'flex', justifyContent: 'center' }}>
+              {typeof icon === 'string' && ICONS[icon] ? <AppIcon name={icon} size={44} /> : icon}
+            </div>
+          )}
           <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 8 }}>
             {title}
           </h3>

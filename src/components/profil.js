@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import ConfirmModal from '@/components/ConfirmModal';
+import AppIcon from '@/components/AppIcon';
 
 export default function Profil({ currentUser, onUpdateUser, onLogout }) {
   const [profile, setProfile] = useState({
@@ -319,12 +320,12 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                   {profile.Nama || 'Pengguna'}
                 </h2>
                 <span className={`badge ${currentUser?.Role === 'Admin' ? 'badge-admin' : 'badge-anggota'}`}>
-                  {currentUser?.Role === 'Admin' ? '👑 Administrator' : '🎓 Anggota'}
+                  {currentUser?.Role === 'Admin' ? <><AppIcon name="crown" size={13} /> Administrator</> : <><AppIcon name="graduation" size={13} /> Anggota</>}
                 </span>
               </div>
               <div style={{ fontSize: 13, color: 'var(--text-muted)', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                <span>🆔 NIM: <strong style={{ color: 'var(--text-secondary)' }}>{profile.Nim || '-'}</strong></span>
-                <span>✉️ Email: <strong style={{ color: 'var(--text-secondary)' }}>{profile.Email || '-'}</strong></span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><AppIcon name="nim" size={14} /> NIM: <strong style={{ color: 'var(--text-secondary)' }}>{profile.Nim || '-'}</strong></span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><AppIcon name="email" size={14} /> Email: <strong style={{ color: 'var(--text-secondary)' }}>{profile.Email || '-'}</strong></span>
               </div>
             </div>
           </div>
@@ -333,13 +334,13 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
         {/* Notifikasi Alerts */}
         {error && (
           <div className="alert alert-error" role="alert" style={{ marginBottom: 20 }}>
-            <span>⚠️</span>
+            <AppIcon name="warning" size={16} />
             <span>{error}</span>
           </div>
         )}
         {success && (
           <div className="alert alert-success" role="alert" style={{ marginBottom: 20 }}>
-            <span>✅</span>
+            <AppIcon name="success" size={16} />
             <span>{success}</span>
           </div>
         )}
@@ -414,7 +415,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 6 }}>
                   <div style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span>🔒</span>
+                    <AppIcon name="lock" size={15} />
                     <span>Ubah Kata Sandi (Password)</span>
                   </div>
                   <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
@@ -458,7 +459,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                       }}
                       title={showOldPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                     >
-                      {showOldPassword ? '🙈' : '👁️'}
+                      <AppIcon name={showOldPassword ? 'eyeOff' : 'eye'} size={16} />
                     </button>
                   </div>
                 </div>
@@ -496,7 +497,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                         }}
                         title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                       >
-                        {showPassword ? '🙈' : '👁️'}
+                        <AppIcon name={showPassword ? 'eyeOff' : 'eye'} size={16} />
                       </button>
                     </div>
                   </div>
@@ -537,7 +538,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                         }}
                         title={showConfirmPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                       >
-                        {showConfirmPassword ? '🙈' : '👁️'}
+                        <AppIcon name={showConfirmPassword ? 'eyeOff' : 'eye'} size={16} />
                       </button>
                     </div>
                   </div>
@@ -547,18 +548,18 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                 {profile.Password && (
                   <div style={{ marginTop: 10, fontSize: 12 }}>
                     {profile.Password.length < 8 && (
-                      <div style={{ color: 'var(--warning)', marginBottom: 4 }}>
-                        ⚠️ Password sebaiknya minimal 8 karakter.
+                      <div style={{ color: 'var(--warning)', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <AppIcon name="warning" size={13} /> Password sebaiknya minimal 8 karakter.
                       </div>
                     )}
                     {confirmPassword && (
                       profile.Password === confirmPassword ? (
-                        <div style={{ color: 'var(--success)', fontWeight: 600 }}>
-                          ✓ Konfirmasi password cocok.
+                        <div style={{ color: 'var(--success)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <AppIcon name="check" size={13} /> Konfirmasi password cocok.
                         </div>
                       ) : (
-                        <div style={{ color: 'var(--danger)', fontWeight: 600 }}>
-                          ✕ Konfirmasi password belum cocok.
+                        <div style={{ color: 'var(--danger)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <AppIcon name="close" size={13} /> Konfirmasi password belum cocok.
                         </div>
                       )
                     )}
@@ -593,7 +594,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                     gap: 8,
                   }}
                 >
-                  <span>🗑️</span>
+                  <AppIcon name="trash" size={15} />
                   <span>Delete Account</span>
                 </button>
 
@@ -611,7 +612,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
                     justifyContent: 'center',
                   }}
                 >
-                  <span>💾</span>
+                  <AppIcon name="save" size={15} />
                   <span>{loading ? 'Menyimpan...' : 'Save'}</span>
                 </button>
               </div>
@@ -629,7 +630,7 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
         message="Terjadi perubahan pada data akun Anda. Apakah Anda yakin ingin menyimpan perubahan berikut?"
         confirmText="Ya, Simpan Perubahan"
         confirmVariant="primary"
-        icon="📝"
+        icon="note"
         loading={loading}
         details={
           changesList.length > 0 ? (
@@ -680,12 +681,12 @@ export default function Profil({ currentUser, onUpdateUser, onLogout }) {
         message={`Apakah Anda yakin ingin menghapus akun "${profile.Nama}" secara permanen?`}
         confirmText="Ya, Hapus Akun Saya"
         confirmVariant="danger"
-        icon="⚠️"
+        icon="warning"
         loading={deleteLoading}
         details={
           <div style={{ fontSize: 12, lineHeight: 1.6 }}>
-            <p style={{ color: 'var(--danger)', fontWeight: 600, marginBottom: 6 }}>
-              ⛔ Tindakan ini tidak dapat dibatalkan!
+            <p style={{ color: 'var(--danger)', fontWeight: 600, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <AppIcon name="block" size={13} /> Tindakan ini tidak dapat dibatalkan!
             </p>
             <p>
               Seluruh data login dan akses Anda ke sistem Pintika akan dihapus. Jika Anda masih memiliki peminjaman barang aktif, penghapusan akan dibatalkan.
